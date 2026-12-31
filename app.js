@@ -4,36 +4,17 @@
 
 const WHATSAPP_NUMBER = "527771801812";
 
-// Price list (MXN), from Segema's menu. null = "Cotizar" (no fixed price for that size).
-// If you change a price here, change it too in the "lista completa" table in index.html.
-const PRICES = {
-  chico:   { expres: 90,  interiores: 500,  pulido: 700,  motor: 250,  cristales: 200,  grafeno: 300 },
-  mediano: { expres: 100, interiores: 700,  pulido: 900,  motor: 350,  cristales: 300,  grafeno: 400 },
-  grande:  { expres: 110, interiores: 900,  pulido: 1100, motor: 450,  cristales: 400,  grafeno: 500 },
-  pickup:  { expres: 130, interiores: null, pulido: null, motor: null, cristales: null, grafeno: null },
-};
-
 // Photos. Put the files in assets/fotos/ with these names. Missing files are skipped.
 //   hero.mp4 or hero.jpg      -> background of the first screen
 //   antes-1.jpg + despues-1.jpg -> before / after slider
 //   trabajo-1.jpg ... trabajo-12.jpg -> gallery
-//   servicio-expres.jpg, servicio-interiores.jpg, servicio-pulido.jpg,
-//   servicio-motor.jpg, servicio-cristales.jpg, servicio-grafeno.jpg -> price list cards
+//   servicio-premium.jpg, servicio-pelicula.jpg, servicio-pulido.jpg,
+//   servicio-ceramico.jpg, servicio-grafeno.jpg -> price list cards
 const GALLERY = Array.from({ length: 12 }, (_, i) => `assets/fotos/trabajo-${i + 1}.jpg`);
 
 /* =================================== */
 
-const VEHICLE_NAMES = { chico: "auto chico", mediano: "auto mediano", grande: "auto grande", pickup: "pick up" };
-const SIZE_TAGS = { chico: "Auto chico", mediano: "Auto mediano", grande: "Auto grande", pickup: "Pick up" };
-// Size label on each service photo (updated by renderPrices)
-document.querySelectorAll(".svc").forEach((card) => {
-  const tag = document.createElement("span");
-  tag.className = "svc__tag";
-  tag.setAttribute("aria-hidden", "true");
-  card.prepend(tag);
-});
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const money = (n) => "$" + n.toLocaleString("es-MX");
 const $ = (s) => document.querySelector(s);
 const loadImage = (src) =>
   new Promise((resolve) => {
@@ -43,43 +24,159 @@ const loadImage = (src) =>
     img.src = src;
   });
 
-let vehicle = "chico";
-
 function waLink(service) {
-  const text = `Hola, Segema. Quiero agendar ${service} para mi ${VEHICLE_NAMES[vehicle]}. ¿Qué horarios tienen?`;
+  const text = `Hola, Segema. Quiero agendar ${service}. ¿Qué horarios tienen?`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-function renderPrices(animate) {
-  const p = PRICES[vehicle];
-  document.querySelectorAll(".svc__tag").forEach((t) => (t.textContent = SIZE_TAGS[vehicle]));
-  document.querySelectorAll("span[data-price]").forEach((el) => {
-    const v = p[el.dataset.price];
-    el.textContent = v == null ? "Cotizar" : money(v);
-    el.closest(".svc__price")?.classList.toggle("is-quote", v == null);
-    if (animate && !reduceMotion) {
-      el.classList.remove("bump");
-      void el.offsetWidth;
-      el.classList.add("bump");
-    }
+/* Service details dialog */
+const svcDialog = $("#svc-dialog");
+const svcDialogTitle = $("#svc-dialog-title");
+const svcDialogDesc = $("#svc-dialog-desc");
+const svcDialogPrice = $("#svc-dialog-price");
+const svcDialogPhoto = $("#svc-dialog-photo");
+const svcDialogIncludes = $("#svc-dialog-includes");
+const svcDialogSizes = $("#svc-dialog-sizes");
+const svcDialogSizesWrap = $("#svc-dialog-sizes-wrap");
+const svcDialogPicker = $("#svc-dialog-picker");
+const svcDialogPickerPrice = $("#svc-dialog-picker-price");
+const svcDialogGarage = $("#dlg-garage");
+const money = (n) => "$" + n.toLocaleString("es-MX");
+
+document.querySelectorAll(".svc:not(.svc--info)").forEach((card) => {
+  card.addEventListener("click", (e) => {
+    // Don't swallow explicit focus moves to interactive descendants.
+    if (e.target.closest("a, button") && e.target.closest("a, button") !== card) return;
+    openSvcDialog(card);
   });
-  const col = Object.keys(PRICES).indexOf(vehicle) + 1;
-  document.querySelectorAll(".pricelist tr").forEach((tr) =>
-    [...tr.children].forEach((cell, i) => cell.classList.toggle("is-on", i === col))
-  );
-  document.querySelectorAll(".js-wa").forEach((a) => {
-    a.href = a.dataset.text
-      ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(a.dataset.text)}`
-      : waLink(a.dataset.service);
-    a.target = "_blank";
-    a.rel = "noopener";
+});
+
+function openSvcDialog(card) {
+  svcDialogTitle.textContent = card.querySelector("h3").textContent;
+  svcDialogDesc.textContent = card.dataset.desc || "";
+  const priceEl = card.querySelector(".svc__price");
+  svcDialogPrice.innerHTML = priceEl ? priceEl.innerHTML : "";
+  const photoEl = card.querySelector(".svc__photo");
+  const bg = photoEl ? photoEl.style.backgroundImage : "";
+  svcDialogPhoto.style.backgroundImage = bg;
+  svcDialogPhoto.classList.toggle("has-photo", !!bg);
+  const items = (card.dataset.includes || "").split("|").map((s) => s.trim()).filter(Boolean);
+  svcDialogIncludes.innerHTML = "";
+  items.forEach((text) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    svcDialogIncludes.appendChild(li);
   });
+  svcDialogIncludes.parentElement.querySelector(".svc-dialog__includes-label").style.display = items.length ? "" : "none";
+  const sizes = (card.dataset.sizes || "").split("|").map((s) => s.trim()).filter(Boolean);
+  svcDialogSizes.innerHTML = "";
+  sizes.forEach((pair) => {
+    const [label, price] = pair.split(":").map((s) => s.trim());
+    if (!label) return;
+    const li = document.createElement("li");
+    const lbl = document.createElement("span");
+    lbl.textContent = label;
+    const val = document.createElement("b");
+    val.textContent = price || "";
+    li.append(lbl, val);
+    svcDialogSizes.appendChild(li);
+  });
+  svcDialogSizesWrap.hidden = sizes.length === 0;
+  initDialogPicker(card);
+  if (typeof svcDialog.showModal === "function") svcDialog.showModal();
+  else svcDialog.setAttribute("open", "");
+}
+/* Cerámico picker (inside dialog) — mirrors the interior picker UX */
+const dlgGarage = $("#dlg-garage");
+const dlgCarBox = $("#dlg-garage-car");
+const dlgCarImg = $("#dlg-car-img");
+const dlgCarRefl = $("#dlg-car-refl");
+const dlgCarModel = $("#dlg-car-model");
+const dlgSizeName = $("#dlg-size-name");
+const dlgSizePrice = $("#dlg-size-price");
+const dlgSizePick = $("#dlg-size-pick");
+const DLG_MAX_LEN = 5.7;
+let dlgShown = 3000;
+let dlgSwapTimer = null;
+
+function setDlgCarWidth(len) {
+  dlgGarage.style.setProperty("--w", `${(Number(len) / DLG_MAX_LEN) * 52}%`);
+}
+function dlgCountTo(target) {
+  if (reduceMotion) { dlgSizePrice.textContent = money(target); dlgShown = target; return; }
+  const from = dlgShown, t0 = performance.now(), dur = 450;
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / dur);
+    dlgSizePrice.textContent = money(Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3))));
+    if (k < 1) requestAnimationFrame(tick); else dlgShown = target;
+  };
+  requestAnimationFrame(tick);
+}
+function dlgShowCar(input, animate = true) {
+  const src = `assets/autos/${input.dataset.car}.webp`;
+  const label = pickChipLabel(input);
+  const apply = () => {
+    dlgCarImg.src = src;
+    dlgCarRefl.src = src;
+    dlgCarImg.alt = `Ejemplo de ${label.toLowerCase()}: ${input.dataset.model}`;
+    dlgCarModel.textContent = `Ej.: ${input.dataset.model}`;
+    setDlgCarWidth(input.dataset.len);
+  };
+  if (!animate || reduceMotion) { apply(); return; }
+  clearTimeout(dlgSwapTimer);
+  dlgCarBox.classList.remove("is-in");
+  dlgCarBox.classList.add("is-out");
+  dlgSwapTimer = setTimeout(() => {
+    apply();
+    dlgCarBox.classList.remove("is-out");
+    void dlgCarBox.offsetWidth;
+    dlgCarBox.classList.add("is-in");
+  }, 260);
+}
+dlgSizePick.addEventListener("change", (e) => {
+  const input = e.target;
+  if (input.name !== "ceramic-size") return;
+  const label = pickChipLabel(input);
+  dlgSizeName.textContent = label;
+  dlgCountTo(Number(input.dataset.amount));
+  dlgShowCar(input);
+});
+function initDialogPicker(card) {
+  const usePicker = card.dataset.picker === "ceramic";
+  // Toggle layout: picker replaces the generic photo; price footer belongs to non-picker cards.
+  svcDialogPhoto.hidden = usePicker;
+  svcDialogGarage.hidden = !usePicker;
+  dlgSizePick.hidden = !usePicker;
+  svcDialogPickerPrice.hidden = !usePicker;
+  svcDialogPrice.style.display = usePicker ? "none" : "";
+  if (!usePicker) return;
+  svcDialogSizesWrap.hidden = true;
+  const first = dlgSizePick.querySelector('input[type="radio"]');
+  dlgSizePick.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = r === first));
+  dlgShown = Number(first.dataset.amount);
+  dlgSizePrice.textContent = money(dlgShown);
+  dlgSizeName.textContent = pickChipLabel(first);
+  dlgShowCar(first, false);
 }
 
-$("#vehicle").addEventListener("change", (e) => {
-  if (e.target.name !== "vehicle") return;
-  vehicle = e.target.value;
-  renderPrices(true);
+function pickChipLabel(input) {
+  const em = input.nextElementSibling.querySelector("em");
+  return em ? em.textContent.trim() : input.nextElementSibling.textContent.trim();
+}
+
+svcDialog.addEventListener("click", (e) => {
+  const rect = svcDialog.getBoundingClientRect();
+  const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+  if (!inside) svcDialog.close();
+});
+
+/* Keep existing WhatsApp links elsewhere working */
+document.querySelectorAll(".js-wa").forEach((a) => {
+  a.href = a.dataset.text
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(a.dataset.text)}`
+    : waLink(a.dataset.service);
+  a.target = "_blank";
+  a.rel = "noopener";
 });
 
 /* Top bar turns solid after scrolling */
@@ -188,10 +285,11 @@ function spawnBubble(pos) {
 range.addEventListener("input", () => spawnBubble(range.value));
 
 /* Optional photos on the price cards */
-document.querySelectorAll(".svc").forEach(async (card) => {
+document.querySelectorAll(".svc[data-key]").forEach(async (card) => {
   const img = await loadImage(`assets/fotos/servicio-${card.dataset.key}.jpg`);
   if (!img) return;
   const box = card.querySelector(".svc__photo");
+  if (!box) return;
   box.style.backgroundImage = `url("${img.src}")`;
   card.classList.add("has-photo");
 });
@@ -323,24 +421,33 @@ $("#size-pick").addEventListener("change", (e) => {
 });
 setCarWidth(3.83);
 setInteriorLink("Unidad chica", "Nissan March");
-/* Opening hours in Cuernavaca time: Mon–Fri 8–18, Sat–Sun 8–16 */
+/* Opening hours in Cuernavaca time: Mon–Fri 9–18, Sat 9–16, Sun closed */
 (function openStatus() {
-  const HOURS = { 0: [8, 16], 1: [8, 18], 2: [8, 18], 3: [8, 18], 4: [8, 18], 5: [8, 18], 6: [8, 16] };
+  const HOURS = { 0: null, 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 16] };
   const fmt = (h) => (h > 12 ? h - 12 + " p.m." : h + (h === 12 ? " p.m." : " a.m."));
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Mexico_City", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
   const get = (t) => parts.find((p) => p.type === t).value;
   const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
   const now = Number(get("hour")) + Number(get("minute")) / 60;
-  const row = document.querySelector(`#hours-body tr[data-day="${day}"]`);
+  const row = document.querySelector(`#hours-body tr[data-day~="${day}"]`);
   if (row) row.classList.add("is-today");
-  const [open, close] = HOURS[day];
   const el = $("#open-now");
-  if (now >= open && now < close) {
-    el.textContent = `Abierto ahora, cierra a las ${fmt(close)}`;
+  const today = HOURS[day];
+  const nextOpenDay = (from) => {
+    for (let i = 1; i <= 7; i++) {
+      const d = (from + i) % 7;
+      if (HOURS[d]) return { d, open: HOURS[d][0], label: i === 1 ? "mañana" : ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][d] };
+    }
+    return null;
+  };
+  if (today && now >= today[0] && now < today[1]) {
+    el.textContent = `Abierto ahora, cierra a las ${fmt(today[1])}`;
     el.classList.add("is-open");
+  } else if (today && now < today[0]) {
+    el.textContent = `Cerrado ahora, abre hoy a las ${fmt(today[0])}`;
   } else {
-    const next = now < open ? `hoy a las ${fmt(open)}` : `mañana a las ${fmt(HOURS[(day + 1) % 7][0])}`;
-    el.textContent = `Cerrado ahora, abre ${next}`;
+    const n = nextOpenDay(day);
+    el.textContent = n ? `Cerrado ahora, abre ${n.label} a las ${fmt(n.open)}` : "Cerrado ahora";
   }
   el.hidden = false;
 })();
@@ -363,4 +470,3 @@ setInteriorLink("Unidad chica", "Nissan March");
 })();
 
 $("#year").textContent = new Date().getFullYear();
-renderPrices(false);

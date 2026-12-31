@@ -34,8 +34,8 @@
           "addressCountry": "MX"
         },
         "openingHoursSpecification": [
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:00", "closes": "16:00" }
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" }
         ]
       }
     </script>
@@ -101,7 +101,7 @@
         <a href="#interiores">Interiores</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
-      <a class="btn btn--chrome btn--small" href="tel:+527771801812" aria-label="Llamar al 777 180 1812">
+      <a class="btn btn--glass btn--small topbar__cta" href="tel:+527771801812" aria-label="Llamar al 777 180 1812">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" /></svg>
         Llamar
       </a>
@@ -124,18 +124,7 @@
             <span class="sr-only">Segema </span><span class="chrome">Auto spa</span>
             <span class="chrome">Detailing</span><span class="sr-only"> en Cuernavaca</span>
           </h1>
-          <img class="hero__car" src="assets/autos/xl.webp" alt="" aria-hidden="true" width="1400" height="589" fetchpriority="high" />
-
-          <a class="badge js-wa" data-service="un servicio" href="https://wa.me/527771801812" aria-label="Agendar por WhatsApp">
-            <svg class="badge__ring" viewBox="0 0 120 120" aria-hidden="true">
-              <defs><path id="badge-circle" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
-              <text><textPath href="#badge-circle" textLength="286">AGENDA POR WHATSAPP ✦ AGENDA POR WHATSAPP ✦</textPath></text>
-            </svg>
-            <span class="badge__core" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg>
-            </span>
-          </a>
-
+          <img class="hero__logo" src="assets/logo-claro.png" alt="Segema Auto Spa y Detailing" width="580" height="426" fetchpriority="high" />
           <a class="btn btn--glass hero__more" href="#precios">Ver servicios y precios</a>
         </div>
       </section>
@@ -214,100 +203,100 @@
       <!-- PRICE LIST (real prices from Segema's menu) -->
       <section class="prices" id="precios" aria-labelledby="precios-title">
         <div class="section-head">
-          <p class="kicker">Lista de precios</p>
           <h2 id="precios-title">Servicios y precios</h2>
-          <p>Elige el tamaño de tu vehículo y mira el precio de cada servicio.</p>
+          <p>Toca un servicio para ver qué incluye y agendar por WhatsApp.</p>
         </div>
 
-        <fieldset class="vehicle" id="vehicle">
-          <legend class="sr-only">Tamaño del vehículo</legend>
-          <label><input type="radio" name="vehicle" value="chico" checked /><span><b>Chico</b>Compacto, hatchback</span></label>
-          <label><input type="radio" name="vehicle" value="mediano" /><span><b>Mediano</b>Sedán</span></label>
-          <label><input type="radio" name="vehicle" value="grande" /><span><b>Grande</b>SUV, auto grande</span></label>
-          <label><input type="radio" name="vehicle" value="pickup" /><span><b>Pick up</b>Camioneta</span></label>
-        </fieldset>
-
         <div class="menu">
-          <article class="svc" data-key="expres">
+          <button type="button" class="svc" data-key="premium" data-desc="Lavado completo exterior e interior con acabado premium." data-includes="Lavado exterior con shampoo premium|Secado con toalla de microfibra|Limpieza de rines y llantas con abrillantador|Aspirado interior completo|Limpieza de tablero, puertas y vestiduras|Perfume de cortesía">
             <div class="svc__photo"></div>
             <div class="svc__body">
-              <h3>Lavado exprés</h3>
-              <p>Lavado rápido para mantener tu auto limpio entre semana.</p>
-              <p class="svc__price"><span data-price="expres">$90</span> <small>MXN</small></p>
-              <a class="btn btn--wa js-wa" data-service="el Lavado exprés" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+              <h3>Lavado premium</h3>
+              <p class="svc__price"><span>$200</span> <small>MXN</small></p>
             </div>
-          </article>
-          <article class="svc" data-key="interiores">
+          </button>
+          <button type="button" class="svc" data-key="pelicula" data-desc="Instalación de película de seguridad en los cristales." data-includes="Película de seguridad anti-impacto|Protección contra robo y vandalismo|Reduce rayos UV y calor dentro del auto|Instalación profesional|Garantía del material">
             <div class="svc__photo"></div>
             <div class="svc__body">
-              <h3>Detallado y limpieza de interiores</h3>
-              <p>Limpieza a detalle de la cabina de tu auto.</p>
-              <p class="svc__price"><span data-price="interiores">$500</span> <small>MXN</small></p>
-              <a class="btn btn--wa js-wa" data-service="el Detallado y limpieza de interiores" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+              <h3>Película de seguridad</h3>
+              <p class="svc__price"><span>$1,600</span> <small>MXN</small></p>
             </div>
-          </article>
-          <article class="svc" data-key="pulido">
+          </button>
+          <button type="button" class="svc" data-key="pulido" data-desc="Devuelve el brillo a la pintura y la protege con cera." data-includes="Pulido para eliminar rayones superficiales|Encerado con cera de carnauba|Brillo profundo y uniforme|Protección contra agua y polvo|Acabado espejo">
             <div class="svc__photo"></div>
             <div class="svc__body">
               <h3>Pulido y encerado</h3>
-              <p>Devuelve el brillo a la pintura y la protege con cera.</p>
-              <p class="svc__price"><span data-price="pulido">$700</span> <small>MXN</small></p>
-              <a class="btn btn--wa js-wa" data-service="el Pulido y encerado" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+              <p class="svc__price"><span>$1,500</span> <small>MXN</small></p>
             </div>
-          </article>
-          <article class="svc" data-key="motor">
+          </button>
+          <button type="button" class="svc" data-key="ceramico" data-desc="Corrección de pintura y recubrimiento cerámico de larga duración." data-includes="Corrección de pintura multi-paso|Elimina rayones medianos y marcas de swirl|Aplicación de recubrimiento cerámico profesional|Protección de hasta 2 años|Efecto hidrofóbico anti-manchas|Brillo intenso y duradero">
             <div class="svc__photo"></div>
             <div class="svc__body">
-              <h3>Estética de motor</h3>
-              <p>Limpieza y acabado del área del motor.</p>
-              <p class="svc__price"><span data-price="motor">$250</span> <small>MXN</small></p>
-              <a class="btn btn--wa js-wa" data-service="la Estética de motor" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+              <h3>Corrección y aplicación de cerámico</h3>
+              <p class="svc__price"><span>$3,500</span> <small>MXN</small></p>
             </div>
-          </article>
-          <article class="svc" data-key="cristales">
+          </button>
+          <button type="button" class="svc" data-key="grafeno" data-desc="Pulido profundo con cera de grafeno para brillo y protección extra." data-includes="Pulido profundo de pintura|Aplicación de cera con grafeno|Brillo intenso y profundidad de color|Protección reforzada contra sol y lluvia|Duración superior a una cera tradicional">
             <div class="svc__photo"></div>
             <div class="svc__body">
-              <h3>Descontaminación de cristales</h3>
-              <p>Quita manchas y residuos de los cristales para que veas mejor.</p>
-              <p class="svc__price"><span data-price="cristales">$200</span> <small>MXN</small></p>
-              <a class="btn btn--wa js-wa" data-service="la Descontaminación de cristales" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+              <h3>Pulido y aplicación de grafeno</h3>
+              <p class="svc__price"><span>$2,000</span> <small>MXN</small></p>
             </div>
-          </article>
-          <article class="svc" data-key="grafeno">
+          </button>
+          <button type="button" class="svc" data-key="correccion-ceramico" data-picker="ceramic" data-desc="Corrección de pintura + aplicación de recubrimiento cerámico, como un solo paquete. Elige el tamaño de tu vehículo para ver el precio." data-includes="Corrección de pintura multi-paso|Elimina rayones medianos y marcas de swirl|Aplicación de recubrimiento cerámico profesional|Protección de hasta 2 años|Efecto hidrofóbico anti-manchas|Brillo intenso y duradero">
             <div class="svc__photo"></div>
             <div class="svc__body">
-              <h3>Aplicación de cera grafeno</h3>
-              <p>Protección con cera de grafeno para más brillo en la pintura.</p>
-              <p class="svc__price"><span data-price="grafeno">$300</span> <small>MXN</small></p>
-              <a class="btn btn--wa js-wa" data-service="la Aplicación de cera grafeno" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+              <h3>Corrección de pintura y protección cerámica</h3>
+              <p class="svc__price"><em class="svc__price-prefix">Desde</em> <span>$3,000</span> <small>MXN</small></p>
             </div>
-          </article>
+          </button>
         </div>
 
-        <details class="pricelist">
-          <summary>Ver la lista completa de precios</summary>
-          <div class="pricelist__scroll">
-            <table>
-              <caption class="sr-only">Precios por tamaño de vehículo, en pesos mexicanos</caption>
-              <thead>
-                <tr><th scope="col">Servicio</th><th scope="col">Chico</th><th scope="col">Mediano</th><th scope="col">Grande</th><th scope="col">Pick up</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Lavado exprés</th><td>$90</td><td>$100</td><td>$110</td><td>$130</td></tr>
-                <tr><th scope="row">Detallado y limpieza de interiores</th><td>$500</td><td>$700</td><td>$900</td><td class="quote">Cotizar</td></tr>
-                <tr><th scope="row">Pulido y encerado</th><td>$700</td><td>$900</td><td>$1,100</td><td class="quote">Cotizar</td></tr>
-                <tr><th scope="row">Estética de motor</th><td>$250</td><td>$350</td><td>$450</td><td class="quote">Cotizar</td></tr>
-                <tr><th scope="row">Descontaminación de cristales</th><td>$200</td><td>$300</td><td>$400</td><td class="quote">Cotizar</td></tr>
-                <tr><th scope="row">Aplicación de cera grafeno</th><td>$300</td><td>$400</td><td>$500</td><td class="quote">Cotizar</td></tr>
-              </tbody>
-            </table>
+        <dialog class="svc-dialog" id="svc-dialog" aria-labelledby="svc-dialog-title">
+          <form method="dialog" class="svc-dialog__close-form">
+            <button class="svc-dialog__close" aria-label="Cerrar">×</button>
+          </form>
+          <div class="svc-dialog__photo" id="svc-dialog-photo" aria-hidden="true"></div>
+          <div class="garage garage--dlg" id="dlg-garage" style="--w: 64%" hidden>
+            <div class="garage__light" aria-hidden="true"></div>
+            <div class="garage__floor" aria-hidden="true"></div>
+            <div class="garage__car" id="dlg-garage-car">
+              <img id="dlg-car-img" src="assets/autos/chica.webp" alt="" width="1400" height="616" />
+              <img class="garage__refl" id="dlg-car-refl" src="assets/autos/chica.webp" alt="" aria-hidden="true" />
+            </div>
+            <p class="garage__model" id="dlg-car-model">Ej.: Nissan March</p>
           </div>
-        </details>
+          <div class="svc-dialog__body">
+            <fieldset class="sizes__pick sizes__pick--dlg" id="dlg-size-pick" hidden>
+              <legend class="sr-only">Tamaño del vehículo</legend>
+              <label><input type="radio" name="ceramic-size" data-car="chica" data-model="Nissan March" data-len="3.83" data-amount="3000" checked /><span><em>Unidad chica</em><b>$3,000</b></span></label>
+              <label><input type="radio" name="ceramic-size" data-car="mediana" data-model="Chevrolet Onix" data-len="4.47" data-amount="3500" /><span><em>Unidad mediana</em><b>$3,500</b></span></label>
+              <label><input type="radio" name="ceramic-size" data-car="grande" data-model="VW Jetta" data-len="4.64" data-amount="4000" /><span><em>Unidad grande</em><b>$4,000</b></span></label>
+              <label><input type="radio" name="ceramic-size" data-car="suvchica" data-model="Nissan Kicks" data-len="4.30" data-amount="4500" /><span><em>SUV chica</em><b>$4,500</b></span></label>
+              <label><input type="radio" name="ceramic-size" data-car="suvmediana" data-model="Mazda CX-5" data-len="4.55" data-amount="5000" /><span><em>SUV mediana</em><b>$5,000</b></span></label>
+              <label><input type="radio" name="ceramic-size" data-car="suvgrande" data-model="Toyota Highlander" data-len="4.86" data-amount="5500" /><span><em>SUV grande</em><b>$5,500</b></span></label>
+              <label><input type="radio" name="ceramic-size" data-car="xl" data-model="Chevrolet Suburban" data-len="5.70" data-amount="6000" /><span><em>XL</em><b>$6,000</b></span></label>
+            </fieldset>
+            <p class="sizes__price sizes__price--dlg" id="svc-dialog-picker-price" aria-live="polite" hidden>
+              <span class="sizes__name" id="dlg-size-name">Unidad chica</span>
+              <b id="dlg-size-price">$3,000</b> <small>MXN</small>
+            </p>
+            <h3 id="svc-dialog-title"></h3>
+            <p id="svc-dialog-desc"></p>
+            <p class="svc-dialog__includes-label">Incluye:</p>
+            <ul class="svc-dialog__includes" id="svc-dialog-includes"></ul>
+            <div class="svc-dialog__sizes-wrap" id="svc-dialog-sizes-wrap" hidden>
+              <p class="svc-dialog__includes-label">Precio por tamaño:</p>
+              <ul class="svc-dialog__sizes" id="svc-dialog-sizes"></ul>
+            </div>
+            <p class="svc-dialog__price" id="svc-dialog-price"></p>
+          </div>
+        </dialog>
       </section>
+
       <!-- INTERIOR DETAILING (real prices) -->
       <section class="interior" id="interiores" aria-labelledby="interior-title">
         <div class="section-head">
-          <p class="kicker">Paquete estrella</p>
           <h2 id="interior-title">Detallado interior completo</h2>
           <p>Tu auto por dentro como el primer día, y además lo lavamos por fuera. Toca cada servicio para ver dónde lo hacemos.</p>
         </div>
@@ -382,33 +371,6 @@
 
           <a class="btn btn--wa sizes__cta js-wa-interior" href="https://wa.me/527771801812">Agendar detallado interior</a>
         </div>
-      </section>
-
-      <!-- ADVANCED DETAILING -->
-      <section class="detail" id="detallado" aria-labelledby="detallado-title">
-        <div class="section-head">
-          <p class="kicker">Detailing avanzado</p>
-          <h2 id="detallado-title">Corrección y protección</h2>
-          <p>Para pintura opaca, rayones finos o si quieres proteger tu auto por más tiempo. Te cotizamos según el estado de tu vehículo.</p>
-        </div>
-        <ul class="services">
-          <li>
-            <span class="services__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12" /><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4" /></svg></span>
-            <div>
-              <h3>Corrección de pintura</h3>
-              <p>Pulido que quita opacidad, marcas de lavado y rayones finos, y devuelve la profundidad del color.</p>
-            </div>
-            <a class="services__cta js-wa" data-service="una Corrección de pintura" href="https://wa.me/527771801812" aria-label="Cotizar corrección de pintura por WhatsApp">Cotizar</a>
-          </li>
-          <li>
-            <span class="services__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" /><path d="M17 24l5 5 10-11" /></svg></span>
-            <div>
-              <h3>Protección cerámica</h3>
-              <p>Capa que protege la pintura del sol y la suciedad, con un brillo que dura más y un lavado más fácil.</p>
-            </div>
-            <a class="services__cta js-wa" data-service="la Protección cerámica" href="https://wa.me/527771801812" aria-label="Cotizar protección cerámica por WhatsApp">Cotizar</a>
-          </li>
-        </ul>
       </section>
 
       <!-- GUARANTEE -->
@@ -494,7 +456,7 @@
           </details>
           <details>
             <summary>¿Abren en fin de semana?</summary>
-            <p>Sí. Abrimos los 7 días: de lunes a viernes de 8 a.m. a 6 p.m., y sábado y domingo de 8 a.m. a 4 p.m.</p>
+            <p>Abrimos de lunes a viernes de 9 a.m. a 6 p.m., y sábado de 9 a.m. a 4 p.m. Los domingos descansamos.</p>
           </details>
         </div>
       </section>
@@ -515,13 +477,9 @@
             <table>
               <caption class="sr-only">Horario de atención</caption>
               <tbody id="hours-body">
-                <tr data-day="1"><th scope="row">Lunes</th><td>8 a.m. – 6 p.m.</td></tr>
-                <tr data-day="2"><th scope="row">Martes</th><td>8 a.m. – 6 p.m.</td></tr>
-                <tr data-day="3"><th scope="row">Miércoles</th><td>8 a.m. – 6 p.m.</td></tr>
-                <tr data-day="4"><th scope="row">Jueves</th><td>8 a.m. – 6 p.m.</td></tr>
-                <tr data-day="5"><th scope="row">Viernes</th><td>8 a.m. – 6 p.m.</td></tr>
-                <tr data-day="6"><th scope="row">Sábado</th><td>8 a.m. – 4 p.m.</td></tr>
-                <tr data-day="0"><th scope="row">Domingo</th><td>8 a.m. – 4 p.m.</td></tr>
+                <tr data-day="1 2 3 4 5"><th scope="row">Lunes a Viernes</th><td>9 a.m. – 6 p.m.</td></tr>
+                <tr data-day="6"><th scope="row">Sábado</th><td>9 a.m. – 4 p.m.</td></tr>
+                <tr data-day="0"><th scope="row">Domingo</th><td class="is-closed">Descanso</td></tr>
               </tbody>
             </table>
           </div>
