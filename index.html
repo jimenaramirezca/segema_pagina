@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Segema Auto Spa y Detailing | Detallado automotriz en Cuernavaca</title>
+    <meta
+      name="description"
+      content="Estudio de detailing en Cuernavaca: lavado premium, detallado interior completo, corrección de pintura y protección cerámica. Servicio garantizado. Agenda por WhatsApp al 777 180 1812."
+    />
+    <meta name="theme-color" content="#070c09" />
+    <meta property="og:title" content="Segema Auto Spa y Detailing" />
+    <meta property="og:description" content="Detallado automotriz premium en Cuernavaca. Servicio garantizado. Agenda por WhatsApp." />
+    <meta property="og:image" content="assets/logo-original.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/logo-simbolo-verde.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoWash",
+        "name": "Segema Auto Spa y Detailing",
+        "telephone": "+52 777 180 1812",
+        "email": "segemacarwash@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Manantiales",
+          "postalCode": "62450",
+          "addressLocality": "Cuernavaca",
+          "addressRegion": "Morelos",
+          "addressCountry": "MX"
+        },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:00", "closes": "16:00" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <!-- Shared car shapes (used when there are no photos yet, and in the size picker) -->
+    <svg class="defs" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="car-body" d="M40 150 C40 128 55 118 80 114 L170 104 C200 80 240 62 300 60 C350 58 390 66 425 88 L470 104 C520 108 555 118 565 135 L568 150 C568 160 560 165 550 165 L515 165 A44 44 0 0 0 427 165 L205 165 A44 44 0 0 0 117 165 L58 165 C46 165 40 160 40 150 Z" />
+        <path id="car-glass-rear" d="M192 103 C216 84 250 73 294 72 L298 103 Z" />
+        <path id="car-glass-front" d="M310 72 C350 73 381 81 409 101 L312 103 Z" />
+        <path id="suv-body" d="M40 150 C40 122 50 108 75 104 L150 96 C168 62 188 44 238 42 L466 42 C496 42 512 58 528 88 L555 104 C566 110 570 124 570 140 L570 152 C570 160 563 165 553 165 L515 165 A44 44 0 0 0 427 165 L205 165 A44 44 0 0 0 117 165 L58 165 C46 165 40 160 40 150 Z" />
+        <path id="suv-glass" d="M172 98 C186 70 202 56 242 55 L330 55 L330 98 Z M342 55 L460 55 C484 55 496 66 510 92 L342 98 Z" />
+        <path id="van-body" d="M36 155 L36 70 C36 40 52 22 92 22 L428 22 C468 22 488 40 508 70 L548 106 C565 113 572 127 572 142 L572 155 C572 161 566 165 558 165 L515 165 A44 44 0 0 0 427 165 L205 165 A44 44 0 0 0 117 165 L50 165 C42 165 36 161 36 155 Z" />
+        <path id="van-glass" d="M70 92 C70 54 80 36 104 36 L250 36 L250 92 Z M264 36 L424 36 C452 36 468 48 486 70 L504 92 L264 92 Z" />
+        <clipPath id="clip-body"><use href="#car-body" /></clipPath>
+        <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3fbf73" />
+          <stop offset="0.45" stop-color="#1d6b3a" />
+          <stop offset="1" stop-color="#062414" />
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2a3a33" />
+          <stop offset="0.55" stop-color="#0a110d" />
+          <stop offset="1" stop-color="#34473e" />
+        </linearGradient>
+        <radialGradient id="rim" cx="0.4" cy="0.35" r="0.7">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="0.45" stop-color="#b9c2bd" />
+          <stop offset="1" stop-color="#4b544f" />
+        </radialGradient>
+        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0" />
+          <stop offset="0.5" stop-color="#fff" stop-opacity="0.8" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <filter id="dust" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" />
+          <feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.31  0 0 0 0 0.24  0 0 0 -1.6 1.15" />
+        </filter>
+        <filter id="mud" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="3" seed="9" />
+          <feColorMatrix values="0 0 0 0 0.29  0 0 0 0 0.23  0 0 0 0 0.16  0 0 0 -9 4.2" />
+        </filter>
+        <linearGradient id="mud-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.45" stop-color="#fff" stop-opacity="0" />
+          <stop offset="1" stop-color="#fff" stop-opacity="1" />
+        </linearGradient>
+        <mask id="mud-mask"><rect width="600" height="230" fill="url(#mud-fade)" /></mask>
+      </defs>
+    </svg>
+
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#inicio" aria-label="Segema Auto Spa y Detailing, ir al inicio">
+        <img src="assets/logo-simbolo-claro.png" alt="" width="389" height="310" />
+        <span class="brand__name">SEGEMA<small>Auto Spa y Detailing</small></span>
+      </a>
+      <nav class="topnav" aria-label="Secciones">
+        <a href="#trabajos">Trabajos</a>
+        <a href="#precios">Precios</a>
+        <a href="#interiores">Interiores</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+      <a class="btn btn--chrome btn--small" href="tel:+527771801812" aria-label="Llamar al 777 180 1812">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" /></svg>
+        Llamar
+      </a>
+    </header>
+
+    <main id="contenido">
+      <!-- HERO: shows assets/fotos/hero.mp4 or hero.jpg when they exist; otherwise the logo with a light sweep -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__media" aria-hidden="true">
+          <video class="hero__video" id="hero-video" muted autoplay loop playsinline preload="metadata">
+            <source src="assets/fotos/hero.mp4" type="video/mp4" />
+          </video>
+          <div class="hero__photo" id="hero-photo"></div>
+
+          <div class="hero__shade"></div>
+        </div>
+
+        <div class="hero__content">
+          <div class="hero__emblem" aria-hidden="true">
+            <img src="assets/logo-simbolo-claro.png" alt="" />
+            <span class="hero__sweep"></span>
+          </div>
+          <p class="hero__place"><span class="dot"></span> Estudio de detailing en Cuernavaca, Morelos</p>
+          <h1 id="hero-title"><span class="chrome">Dale a tu auto el trato premium</span> que se merece.</h1>
+          <p class="hero__lead">
+            No es solo un lavado: es una renovación completa. Lavado a mano, interiores, corrección de pintura y protección
+            cerámica, con servicio garantizado.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--wa js-wa" data-service="un servicio" href="https://wa.me/527771801812">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg>
+              Agendar por WhatsApp
+            </a>
+            <a class="btn btn--glass" href="#precios">Ver servicios y precios</a>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Abierto</dt><dd><span class="count" data-to="7">0</span> días</dd></div>
+            <div><dt>Lavado exprés desde</dt><dd>$<span class="count" data-to="90">0</span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Promise ticker -->
+      <div class="ticker" aria-label="Servicio garantizado, sin malos olores, sin sorpresas, sin gastos dobles, problema resuelto, calidad inigualable">
+        <div class="ticker__track" aria-hidden="true">
+          <span>Servicio garantizado</span><i></i><span>Sin malos olores</span><i></i><span>Sin sorpresas</span><i></i><span>Sin gastos dobles</span><i></i><span>Problema resuelto</span><i></i><span>Calidad inigualable</span><i></i>
+          <span>Servicio garantizado</span><i></i><span>Sin malos olores</span><i></i><span>Sin sorpresas</span><i></i><span>Sin gastos dobles</span><i></i><span>Problema resuelto</span><i></i><span>Calidad inigualable</span><i></i>
+        </div>
+      </div>
+
+      <!-- BEFORE / AFTER + GALLERY -->
+      <section class="work" id="trabajos" aria-labelledby="trabajos-title">
+        <div class="section-head">
+          <p class="kicker">Nuestro trabajo</p>
+          <h2 id="trabajos-title">Antes y después</h2>
+          <p>Desliza la línea para ver la diferencia.</p>
+        </div>
+
+        <figure class="compare" id="compare" style="--cut: 50%">
+          <div class="compare__stage">
+            <!-- Real photos (assets/fotos/antes-1.jpg and despues-1.jpg) -->
+            <img class="compare__img compare__img--before" id="cmp-before" alt="" />
+            <img class="compare__img compare__img--after" id="cmp-after" alt="" />
+
+            <!-- Fallback illustration while there are no photos -->
+            <svg class="car car--before" viewBox="0 0 600 230" aria-hidden="true">
+              <ellipse cx="305" cy="203" rx="270" ry="12" fill="#000" opacity="0.5" />
+              <use href="#car-body" fill="#6d726b" />
+              <g clip-path="url(#clip-body)">
+                <rect width="600" height="230" filter="url(#dust)" opacity="0.9" />
+                <rect width="600" height="230" filter="url(#mud)" mask="url(#mud-mask)" />
+              </g>
+              <use href="#car-glass-rear" fill="#4f554e" />
+              <use href="#car-glass-front" fill="#4f554e" />
+              <rect x="540" y="124" width="22" height="9" rx="4" fill="#99967f" />
+              <circle cx="161" cy="165" r="36" fill="#262825" /><circle cx="161" cy="165" r="21" fill="#5d605a" />
+              <circle cx="471" cy="165" r="36" fill="#262825" /><circle cx="471" cy="165" r="21" fill="#5d605a" />
+            </svg>
+            <svg class="car car--after" viewBox="0 0 600 230" aria-hidden="true">
+              <ellipse cx="305" cy="203" rx="270" ry="12" fill="#3fbf73" opacity="0.25" />
+              <use href="#car-body" fill="url(#paint)" />
+              <g clip-path="url(#clip-body)">
+                <path d="M60 122 C200 100 420 96 560 122 L560 130 C420 108 200 112 60 132 Z" fill="url(#shine)" />
+                <path d="M210 66 L250 66 L180 165 L140 165 Z" fill="#fff" opacity="0.08" />
+              </g>
+              <use href="#car-glass-rear" fill="url(#glass)" />
+              <use href="#car-glass-front" fill="url(#glass)" />
+              <path d="M222 102 L262 74 L272 74 L232 102 Z M338 102 L366 77 L376 79 L348 102 Z" fill="#fff" opacity="0.22" />
+              <rect x="540" y="124" width="22" height="9" rx="4" fill="#f4fbff" />
+              <rect x="42" y="126" width="14" height="10" rx="3" fill="#ff4a3d" />
+              <circle cx="161" cy="165" r="36" fill="#0c0f0d" /><circle cx="161" cy="165" r="21" fill="url(#rim)" />
+              <circle cx="471" cy="165" r="36" fill="#0c0f0d" /><circle cx="471" cy="165" r="21" fill="url(#rim)" />
+              <path class="sparkle" d="M498 92 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#fff" />
+              <path class="sparkle" d="M352 52 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff" />
+            </svg>
+
+            <span class="compare__tag compare__tag--before">Antes</span>
+            <span class="compare__tag compare__tag--after">Después</span>
+            <div class="foam" id="foam" aria-hidden="true"></div>
+            <div class="compare__handle" aria-hidden="true"><span></span></div>
+            <label class="sr-only" for="compare-range">Comparar antes y después</label>
+            <input id="compare-range" class="compare__range" type="range" min="3" max="97" value="50" />
+          </div>
+        </figure>
+
+        <div class="gallery-head" id="gallery-head" hidden>
+          <h3>Trabajos recientes</h3>
+          <a class="link" href="https://www.tiktok.com/@serviciosegemaautospa" target="_blank" rel="noopener">Ver más en TikTok</a>
+        </div>
+        <!-- Photos load from assets/fotos/trabajo-1.jpg ... trabajo-12.jpg (see app.js) -->
+        <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de trabajos, desliza para ver más"></div>
+      </section>
+
+      <!-- PRICE LIST (real prices from Segema's menu) -->
+      <section class="prices" id="precios" aria-labelledby="precios-title">
+        <div class="section-head">
+          <p class="kicker">Lista de precios</p>
+          <h2 id="precios-title">Servicios y precios</h2>
+          <p>Elige el tamaño de tu vehículo y mira el precio de cada servicio.</p>
+        </div>
+
+        <fieldset class="vehicle" id="vehicle">
+          <legend class="sr-only">Tamaño del vehículo</legend>
+          <label><input type="radio" name="vehicle" value="chico" checked /><span><b>Chico</b>Compacto, hatchback</span></label>
+          <label><input type="radio" name="vehicle" value="mediano" /><span><b>Mediano</b>Sedán</span></label>
+          <label><input type="radio" name="vehicle" value="grande" /><span><b>Grande</b>SUV, auto grande</span></label>
+          <label><input type="radio" name="vehicle" value="pickup" /><span><b>Pick up</b>Camioneta</span></label>
+        </fieldset>
+
+        <div class="menu">
+          <article class="svc" data-key="expres">
+            <div class="svc__photo"></div>
+            <div class="svc__body">
+              <h3>Lavado exprés</h3>
+              <p>Lavado rápido para mantener tu auto limpio entre semana.</p>
+              <p class="svc__price"><span data-price="expres">$90</span> <small>MXN</small></p>
+              <a class="btn btn--wa js-wa" data-service="el Lavado exprés" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+            </div>
+          </article>
+          <article class="svc" data-key="interiores">
+            <div class="svc__photo"></div>
+            <div class="svc__body">
+              <h3>Detallado y limpieza de interiores</h3>
+              <p>Limpieza a detalle de la cabina de tu auto.</p>
+              <p class="svc__price"><span data-price="interiores">$500</span> <small>MXN</small></p>
+              <a class="btn btn--wa js-wa" data-service="el Detallado y limpieza de interiores" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+            </div>
+          </article>
+          <article class="svc" data-key="pulido">
+            <div class="svc__photo"></div>
+            <div class="svc__body">
+              <h3>Pulido y encerado</h3>
+              <p>Devuelve el brillo a la pintura y la protege con cera.</p>
+              <p class="svc__price"><span data-price="pulido">$700</span> <small>MXN</small></p>
+              <a class="btn btn--wa js-wa" data-service="el Pulido y encerado" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+            </div>
+          </article>
+          <article class="svc" data-key="motor">
+            <div class="svc__photo"></div>
+            <div class="svc__body">
+              <h3>Estética de motor</h3>
+              <p>Limpieza y acabado del área del motor.</p>
+              <p class="svc__price"><span data-price="motor">$250</span> <small>MXN</small></p>
+              <a class="btn btn--wa js-wa" data-service="la Estética de motor" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+            </div>
+          </article>
+          <article class="svc" data-key="cristales">
+            <div class="svc__photo"></div>
+            <div class="svc__body">
+              <h3>Descontaminación de cristales</h3>
+              <p>Quita manchas y residuos de los cristales para que veas mejor.</p>
+              <p class="svc__price"><span data-price="cristales">$200</span> <small>MXN</small></p>
+              <a class="btn btn--wa js-wa" data-service="la Descontaminación de cristales" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+            </div>
+          </article>
+          <article class="svc" data-key="grafeno">
+            <div class="svc__photo"></div>
+            <div class="svc__body">
+              <h3>Aplicación de cera grafeno</h3>
+              <p>Protección con cera de grafeno para más brillo en la pintura.</p>
+              <p class="svc__price"><span data-price="grafeno">$300</span> <small>MXN</small></p>
+              <a class="btn btn--wa js-wa" data-service="la Aplicación de cera grafeno" href="https://wa.me/527771801812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg><span>Agendar</span></a>
+            </div>
+          </article>
+        </div>
+
+        <details class="pricelist">
+          <summary>Ver la lista completa de precios</summary>
+          <div class="pricelist__scroll">
+            <table>
+              <caption class="sr-only">Precios por tamaño de vehículo, en pesos mexicanos</caption>
+              <thead>
+                <tr><th scope="col">Servicio</th><th scope="col">Chico</th><th scope="col">Mediano</th><th scope="col">Grande</th><th scope="col">Pick up</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Lavado exprés</th><td>$90</td><td>$100</td><td>$110</td><td>$130</td></tr>
+                <tr><th scope="row">Detallado y limpieza de interiores</th><td>$500</td><td>$700</td><td>$900</td><td class="quote">Cotizar</td></tr>
+                <tr><th scope="row">Pulido y encerado</th><td>$700</td><td>$900</td><td>$1,100</td><td class="quote">Cotizar</td></tr>
+                <tr><th scope="row">Estética de motor</th><td>$250</td><td>$350</td><td>$450</td><td class="quote">Cotizar</td></tr>
+                <tr><th scope="row">Descontaminación de cristales</th><td>$200</td><td>$300</td><td>$400</td><td class="quote">Cotizar</td></tr>
+                <tr><th scope="row">Aplicación de cera grafeno</th><td>$300</td><td>$400</td><td>$500</td><td class="quote">Cotizar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <!-- INTERIOR DETAILING (real prices) -->
+      <section class="interior" id="interiores" aria-labelledby="interior-title">
+        <div class="section-head">
+          <p class="kicker">Paquete estrella</p>
+          <h2 id="interior-title">Detallado interior completo</h2>
+          <p>Tu auto por dentro como el primer día, y además lo lavamos por fuera. Toca cada servicio para ver dónde lo hacemos.</p>
+        </div>
+
+        <div class="cabin" id="cabin" data-on="asientos">
+          <svg class="cabin__car" viewBox="0 0 240 480" role="img" aria-labelledby="cabin-title">
+            <title id="cabin-title">Vista desde arriba del auto con las zonas que limpiamos</title>
+            <rect class="z z--exterior" x="22" y="10" width="196" height="460" rx="84" />
+            <path d="M58 92 C80 70 160 70 182 92 L172 118 L68 118 Z" class="glass" />
+            <path d="M66 384 L174 384 L182 404 C160 420 80 420 58 404 Z" class="glass" />
+            <g class="z z--plasticos">
+              <rect x="50" y="116" width="140" height="26" rx="10" />
+              <rect x="38" y="146" width="12" height="226" rx="6" />
+              <rect x="190" y="146" width="12" height="226" rx="6" />
+            </g>
+            <rect class="z z--alfombra" x="54" y="144" width="132" height="236" rx="18" />
+            <g class="z z--asientos">
+              <rect x="64" y="166" width="48" height="74" rx="14" />
+              <rect x="128" y="166" width="48" height="74" rx="14" />
+              <rect x="62" y="286" width="116" height="70" rx="16" />
+            </g>
+            <circle cx="88" cy="150" r="13" class="wheel-ring" />
+            <rect class="z z--cielo" x="46" y="112" width="148" height="272" rx="30" />
+            <g class="hydra">
+              <path d="M58 122 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" />
+              <path d="M184 220 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" />
+              <path d="M44 330 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" />
+            </g>
+            <g class="z z--aroma">
+              <circle cx="120" cy="262" r="10" />
+              <path class="wave w1" d="M100 250 a26 26 0 0 1 40 0" />
+              <path class="wave w2" d="M92 240 a38 38 0 0 1 56 0" />
+            </g>
+          </svg>
+
+          <ul class="cabin__list" id="cabin-list">
+            <li><button type="button" data-zone="asientos" aria-pressed="true">Limpieza de asientos</button></li>
+            <li><button type="button" data-zone="cielo" aria-pressed="false">Limpieza de cielo</button></li>
+            <li><button type="button" data-zone="alfombra" aria-pressed="false">Limpieza de alfombra</button></li>
+            <li><button type="button" data-zone="plasticos" aria-pressed="false">Limpieza de plásticos</button></li>
+            <li><button type="button" data-zone="hidratacion" aria-pressed="false">Hidratación de plásticos</button></li>
+            <li><button type="button" data-zone="exterior" aria-pressed="false">Lavado exterior de carrocería</button></li>
+            <li><button type="button" data-zone="aroma" aria-pressed="false">Gel ambiental dentro de la unidad</button></li>
+          </ul>
+        </div>
+
+        <div class="sizes">
+          <h3>¿Qué tamaño es tu unidad?</h3>
+          <div class="garage" id="garage" style="--w: 64%">
+            <div class="garage__light" aria-hidden="true"></div>
+            <div class="garage__floor" aria-hidden="true"></div>
+            <div class="garage__car" id="garage-car">
+              <img id="car-img" src="assets/autos/chica.webp" alt="Ejemplo de unidad chica: Nissan March" width="1400" height="616" />
+              <img class="garage__refl" id="car-refl" src="assets/autos/chica.webp" alt="" aria-hidden="true" />
+            </div>
+            <p class="garage__model" id="car-model">Ej.: Nissan March</p>
+          </div>
+          <p class="sizes__price" aria-live="polite">
+            <span class="sizes__name" id="size-name">Unidad chica</span>
+            <b id="size-price">$1,000</b> <small>MXN</small>
+          </p>
+          <fieldset class="sizes__pick" id="size-pick">
+            <legend class="sr-only">Tamaño de la unidad</legend>
+            <label><input type="radio" name="size" data-car="chica" data-model="Nissan March" data-len="3.83" data-amount="1000" checked /><span>Unidad chica<b>$1,000</b><em>Nissan March</em></span></label>
+            <label><input type="radio" name="size" data-car="mediana" data-model="Chevrolet Onix" data-len="4.47" data-amount="1250" /><span>Unidad mediana<b>$1,250</b><em>Chevrolet Onix</em></span></label>
+            <label><input type="radio" name="size" data-car="grande" data-model="VW Jetta" data-len="4.64" data-amount="1500" /><span>Unidad grande<b>$1,500</b><em>VW Jetta</em></span></label>
+            <label><input type="radio" name="size" data-car="suvchica" data-model="Nissan Kicks" data-len="4.30" data-amount="1500" /><span>SUV chica<b>$1,500</b><em>Nissan Kicks</em></span></label>
+            <label><input type="radio" name="size" data-car="suvmediana" data-model="Mazda CX-5" data-len="4.55" data-amount="1800" /><span>SUV mediana<b>$1,800</b><em>Mazda CX-5</em></span></label>
+            <label><input type="radio" name="size" data-car="suvgrande" data-model="Toyota Highlander" data-len="4.86" data-amount="2100" /><span>SUV grande<b>$2,100</b><em>Toyota Highlander</em></span></label>
+            <label><input type="radio" name="size" data-car="xl" data-model="Chevrolet Suburban" data-len="5.70" data-amount="2800" /><span>XL<b>$2,800</b><em>Chevrolet Suburban</em></span></label>
+          </fieldset>
+
+          <a class="btn btn--wa sizes__cta js-wa-interior" href="https://wa.me/527771801812">Agendar detallado interior</a>
+        </div>
+      </section>
+
+      <!-- ADVANCED DETAILING -->
+      <section class="detail" id="detallado" aria-labelledby="detallado-title">
+        <div class="section-head">
+          <p class="kicker">Detailing avanzado</p>
+          <h2 id="detallado-title">Corrección y protección</h2>
+          <p>Para pintura opaca, rayones finos o si quieres proteger tu auto por más tiempo. Te cotizamos según el estado de tu vehículo.</p>
+        </div>
+        <ul class="services">
+          <li>
+            <span class="services__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12" /><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4" /></svg></span>
+            <div>
+              <h3>Corrección de pintura</h3>
+              <p>Pulido que quita opacidad, marcas de lavado y rayones finos, y devuelve la profundidad del color.</p>
+            </div>
+            <a class="services__cta js-wa" data-service="una Corrección de pintura" href="https://wa.me/527771801812" aria-label="Cotizar corrección de pintura por WhatsApp">Cotizar</a>
+          </li>
+          <li>
+            <span class="services__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" /><path d="M17 24l5 5 10-11" /></svg></span>
+            <div>
+              <h3>Protección cerámica</h3>
+              <p>Capa que protege la pintura del sol y la suciedad, con un brillo que dura más y un lavado más fácil.</p>
+            </div>
+            <a class="services__cta js-wa" data-service="la Protección cerámica" href="https://wa.me/527771801812" aria-label="Cotizar protección cerámica por WhatsApp">Cotizar</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- GUARANTEE -->
+      <section class="promise" aria-labelledby="promise-title">
+        <div class="promise__head">
+          <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="seal-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
+            <circle cx="100" cy="100" r="96" class="seal__bg" />
+            <g class="seal__ring"><text><textPath href="#seal-circle" textLength="462">SERVICIO GARANTIZADO ✦ MEJORES MATERIALES ✦</textPath></text></g>
+            <circle cx="100" cy="100" r="48" class="seal__core" />
+            <path d="M78 101 l15 15 30 -32" class="seal__check" />
+          </svg>
+          <div>
+            <p class="kicker">Nuestra promesa</p>
+            <h2 id="promise-title">Servicio garantizado</h2>
+            <p>Trabajamos con los mejores materiales. Si algo no quedó bien, lo resolvemos.</p>
+          </div>
+        </div>
+        <ul class="promise__grid">
+          <li class="p-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30c0-4 4-4 4-8s-4-4-4-8M24 30c0-4 4-4 4-8s-4-4-4-8M34 30c0-4 4-4 4-8s-4-4-4-8" /><path class="x" d="M8 40 40 8" /></svg>
+            <span>Sin malos olores</span>
+          </li>
+          <li class="p-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12v14M24 33v2" /><circle cx="24" cy="24" r="18" /><path class="x" d="M8 40 40 8" /></svg>
+            <span>Sin sorpresas</span>
+          </li>
+          <li class="p-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="16" rx="11" ry="5" /><path d="M9 16v8c0 3 5 5 11 5s11-2 11-5v-8" /><ellipse cx="29" cy="30" rx="11" ry="5" /><path d="M18 30v6c0 3 5 5 11 5s11-2 11-5v-6" /><path class="x" d="M6 42 42 6" /></svg>
+            <span>Sin gastos dobles</span>
+          </li>
+          <li class="p-card p-card--yes">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" /><path d="M15 25l6 6 12-13" /></svg>
+            <span>Problema resuelto</span>
+          </li>
+          <li class="p-card p-card--star">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5.6 11.4 12.4 1.8-9 8.8 2.1 12.4L24 34.6 12.9 40.4 15 28 6 19.2l12.4-1.8z" /></svg>
+            <span>Calidad inigualable</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- STEPS (a real sequence) -->
+      <section class="steps" aria-labelledby="pasos-title">
+        <div class="section-head">
+          <p class="kicker">Fácil y rápido</p>
+          <h2 id="pasos-title">Cómo agendar</h2>
+        </div>
+        <ol>
+          <li><p><b>Escríbenos por WhatsApp</b> con tu vehículo y el servicio que te interesa.</p></li>
+          <li><p><b>Te confirmamos</b> día, hora y precio final.</p></li>
+          <li><p><b>Dejas tu auto</b> y lo trabajamos con calma, paso por paso.</p></li>
+          <li><p><b>Lo revisas con nosotros</b> antes de llevártelo.</p></li>
+        </ol>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <p class="kicker">Dudas</p>
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>¿Necesito agendar cita?</summary>
+            <p>Te recomendamos agendar por WhatsApp para asegurar tu lugar y que tu auto se atienda sin esperas.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tiempo tarda el servicio?</summary>
+            <p>Depende del servicio y del estado de tu auto. Al agendar te decimos el tiempo estimado para que planees tu día.</p>
+          </details>
+          <details>
+            <summary>¿Qué incluye el detallado interior completo?</summary>
+            <p>Limpieza de asientos, cielo, alfombra y plásticos, hidratación de plásticos, lavado exterior de carrocería y gel ambiental dentro de la unidad. Va de $1,000 a $2,800 según el tamaño.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si no quedo satisfecho?</summary>
+            <p>Nuestro servicio es garantizado. Revisas tu auto con nosotros antes de llevártelo y, si algo no quedó bien, lo resolvemos.</p>
+          </details>
+          <details>
+            <summary>¿Cómo sé cuál es el tamaño de mi unidad?</summary>
+            <p>Mándanos la marca y el modelo de tu auto por WhatsApp y te decimos el tamaño y el precio exacto.</p>
+          </details>
+          <details>
+            <summary>¿Abren en fin de semana?</summary>
+            <p>Sí. Abrimos los 7 días: de lunes a viernes de 8 a.m. a 6 p.m., y sábado y domingo de 8 a.m. a 4 p.m.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- LOCATION -->
+      <section class="visit" id="ubicacion" aria-labelledby="ubicacion-title">
+        <div class="visit__info">
+          <p class="kicker">Visítanos</p>
+          <h2 id="ubicacion-title">Estamos en Cuernavaca</h2>
+          <p class="open-now" id="open-now" hidden></p>
+          <address>
+            <p><b>Dirección</b>Manantiales, 62450 Cuernavaca Centro, Morelos</p>
+            <p><b>Teléfono y WhatsApp</b><a href="tel:+527771801812">777 180 1812</a></p>
+            <p><b>Correo</b><a href="mailto:segemacarwash@gmail.com">segemacarwash@gmail.com</a></p>
+          </address>
+          <div class="hours">
+            <h3>Horario</h3>
+            <table>
+              <caption class="sr-only">Horario de atención</caption>
+              <tbody id="hours-body">
+                <tr data-day="1"><th scope="row">Lunes</th><td>8 a.m. – 6 p.m.</td></tr>
+                <tr data-day="2"><th scope="row">Martes</th><td>8 a.m. – 6 p.m.</td></tr>
+                <tr data-day="3"><th scope="row">Miércoles</th><td>8 a.m. – 6 p.m.</td></tr>
+                <tr data-day="4"><th scope="row">Jueves</th><td>8 a.m. – 6 p.m.</td></tr>
+                <tr data-day="5"><th scope="row">Viernes</th><td>8 a.m. – 6 p.m.</td></tr>
+                <tr data-day="6"><th scope="row">Sábado</th><td>8 a.m. – 4 p.m.</td></tr>
+                <tr data-day="0"><th scope="row">Domingo</th><td>8 a.m. – 4 p.m.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="visit__actions">
+            <a class="btn btn--wa" href="https://share.google/NvLRLRJMypCsnZFwY" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn--glass" href="tel:+527771801812">Llamar al 777 180 1812</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe
+            title="Mapa de Segema Carwash en Cuernavaca"
+            src="https://www.google.com/maps?q=Segema%20Carwash%2C%20Manantiales%2C%2062450%20Cuernavaca%2C%20Morelos&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img src="assets/logo-claro.png" alt="Segema Auto Spa Detailing" width="580" height="426" />
+      <p>Manantiales, 62450 Cuernavaca Centro, Morelos<br /><a href="tel:+527771801812">777 180 1812</a> · <a href="mailto:segemacarwash@gmail.com">segemacarwash@gmail.com</a></p>
+      <p class="footer__small">© <span id="year">2026</span> Segema Auto Spa y Detailing</p>
+      <details class="credits">
+        <summary>Créditos de fotos</summary>
+        <ul>
+            <li>Lavado exprés: <a href="https://commons.wikimedia.org/wiki/File:Virino_lavas_la_a%C5%ADton_Honda_CR-V_en_a%C5%ADtolavejo_(Tjumeno).jpg" target="_blank" rel="noopener">foto de RG72</a>, CC BY 4.0, vía Wikimedia Commons</li>
+            <li>Interiores: <a href="https://commons.wikimedia.org/wiki/File:Cleaning_interior.jpg" target="_blank" rel="noopener">foto de Juanacosta84</a>, CC BY-SA 4.0, vía Wikimedia Commons</li>
+            <li>Pulido y encerado: <a href="https://commons.wikimedia.org/wiki/File:Auto_detailing_portland.jpg" target="_blank" rel="noopener">foto de Squeegeedetailofficial</a>, CC BY-SA 4.0, vía Wikimedia Commons</li>
+            <li>Estética de motor: <a href="https://commons.wikimedia.org/wiki/File:2026_Chevrolet_Sonic_engine_bay_2.jpg" target="_blank" rel="noopener">foto de Autosdeprimera</a>, CC BY 4.0, vía Wikimedia Commons</li>
+            <li>Cristales: <a href="https://commons.wikimedia.org/wiki/File:AZ_Auto_Detailing.jpg" target="_blank" rel="noopener">foto de AZ Auto Detailing</a>, CC BY-SA 4.0, vía Wikimedia Commons</li>
+            <li>Cera grafeno: <a href="https://commons.wikimedia.org/wiki/File:Raindrops_on_a_well-polished_car_roof.jpg" target="_blank" rel="noopener">foto de Kotivalo</a>, CC BY-SA 4.0, vía Wikimedia Commons</li>
+            <li>Nissan March: <a href="https://commons.wikimedia.org/wiki/File:2010-2014_Nissan_Micra_(K13)_ST_hatchback_(16071619796).jpg" target="_blank" rel="noopener">foto de TuRbO_J from Adelaide, Australia</a>, CC BY 2.0, vía Wikimedia Commons (fondo recortado)</li>
+            <li>Chevrolet Onix: <a href="https://commons.wikimedia.org/wiki/File:Chevrolet_Onix_010.jpg" target="_blank" rel="noopener">foto de Jengtingchen</a>, CC BY-SA 4.0, vía Wikimedia Commons (fondo recortado)</li>
+            <li>VW Jetta: <a href="https://commons.wikimedia.org/wiki/File:Volkswagen_Jetta_2013_(Chinese_market),_side_view.jpg" target="_blank" rel="noopener">foto de ChengH</a>, CC BY-SA 3.0, vía Wikimedia Commons (fondo recortado)</li>
+            <li>Nissan Kicks: <a href="https://commons.wikimedia.org/wiki/File:Nissan_Kicks_(52898972366).jpg" target="_blank" rel="noopener">foto de Jason Lawrence from New York</a>, CC BY 2.0, vía Wikimedia Commons (fondo recortado)</li>
+            <li>Mazda CX-5: <a href="https://commons.wikimedia.org/wiki/File:Mazda-CX-5.jpg" target="_blank" rel="noopener">foto de ГП</a>, CC BY-SA 4.0, vía Wikimedia Commons (fondo recortado)</li>
+            <li>Toyota Highlander: <a href="https://commons.wikimedia.org/wiki/File:MG_9989_(50538103683).jpg" target="_blank" rel="noopener">foto de Guyon from Richmond, VA, United States of America</a>, CC BY 2.0, vía Wikimedia Commons (fondo recortado)</li>
+            <li>Chevrolet Suburban: <a href="https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Suburban_LT_in_black,_front_left_side_view.jpg" target="_blank" rel="noopener">foto de Mr.choppers</a>, CC BY-SA 3.0, vía Wikimedia Commons (fondo recortado)</li>
+        </ul>
+      </details>
+    </footer>
+
+    <!-- Mobile section bar -->
+    <nav class="bottomnav" aria-label="Secciones de la página">
+      <a href="#trabajos" data-spy="trabajos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9zM6 15l.7 1.6 1.6.7-1.6.7L6 19.6l-.7-1.6-1.6-.7 1.6-.7z" /></svg>
+        <span>Trabajos</span>
+      </a>
+      <a href="#precios" data-spy="precios">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.6V4a1 1 0 0 1 1-1h8.6a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.6 8.6a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7zM7.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" /></svg>
+        <span>Precios</span>
+      </a>
+      <a href="#interiores" data-spy="interiores">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h5a3 3 0 0 1 3 3v7h1.5A1.5 1.5 0 0 1 19 14.5V17a2 2 0 0 1-2 2v2h-2v-2H8v2H6v-2.2A3 3 0 0 1 4 16v-2a2 2 0 0 1 2-2V6a3 3 0 0 1 2-3zm0 9h6V6a1 1 0 0 0-1-1H8.5A.5.5 0 0 0 8 5.5z" /></svg>
+        <span>Interiores</span>
+      </a>
+      <a href="#ubicacion" data-spy="ubicacion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" /></svg>
+        <span>Ubicación</span>
+      </a>
+    </nav>
+
+    <!-- Floating WhatsApp button -->
+    <a class="wa-float js-wa" data-text="Hola, Segema. Quiero información sobre sus servicios." href="https://wa.me/527771801812" aria-label="Escríbenos por WhatsApp">
+      <span class="wa-float__tip" aria-hidden="true">¿Dudas? Escríbenos</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.5-.7-1.1-1.9-1.1-3s.6-1.7.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z" /></svg>
+    </a>
+
+    <!-- Photo viewer -->
+    <dialog class="viewer" id="viewer" aria-label="Foto ampliada">
+      <img id="viewer-img" alt="" />
+      <form method="dialog"><button class="viewer__close" aria-label="Cerrar">✕</button></form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

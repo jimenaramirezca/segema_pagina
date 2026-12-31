@@ -1,0 +1,15 @@
+Pon aquí las fotos y videos de Segema con estos nombres exactos.
+La página los muestra solos; los que falten simplemente no aparecen.
+
+hero.mp4          Video de fondo de la primera pantalla (vertical u horizontal, corto, sin audio, menos de 10 MB)
+hero.jpg          Foto de fondo de la primera pantalla (si no hay video)
+
+antes-1.jpg       Foto del auto ANTES del servicio
+despues-1.jpg     Foto del MISMO auto DESPUÉS, tomada desde el mismo ángulo
+
+trabajo-1.jpg     Galería de trabajos (hasta 12 fotos)
+trabajo-2.jpg
+...
+trabajo-12.jpg
+
+Consejo: fotos verticales (4:5) de buena luz se ven mejor en la galería.
